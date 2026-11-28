@@ -167,3 +167,12 @@ Login: admin / password in `monitoring/values.yaml`. Prometheus is already added
 The 4 panel queries are in `monitoring/README.md` section 3 (requests/s, p95, CPU per pod, pods).
 Please save the dashboard as `monitoring/dashboard.json`.
 ```
+
+## 7. Grafana dashboard (Member 4)
+
+`dashboard.json` has 8 panels built on the 4 queries above. Load it (Grafana picks it up within a minute):
+
+    kubectl create configmap team10-dashboard -n monitoring --from-file=monitoring/dashboard.json --dry-run=client -o yaml | kubectl apply -f -
+    kubectl label configmap team10-dashboard -n monitoring grafana_dashboard=1 --overwrite
+
+Open it: `kubectl port-forward -n monitoring svc/monitoring-grafana 3000:80`, then http://localhost:3000 → Dashboards → Team 10 - Kubernetes Autoscaling.
